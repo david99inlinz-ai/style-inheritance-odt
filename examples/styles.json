@@ -1,0 +1,14 @@
+{
+  "styles": [
+    {"name":"Base","hidden":true,"outline":true,"shadow":true,"relief":"embossed","strike":"double"},
+    {"name":"Visible","parent":"Base","hidden":false,"outline":false,"shadow":false,"relief":"none","strike":"none"},
+    {"name":"Inherited","parent":"Visible"},
+    {"name":"Inset","parent":"Visible","relief":"engraved","strike":"single"}
+  ],
+  "paragraphs": [
+    {"style":"Visible","text":"文本示例  A & B < C\n下一行\t尾"},
+    {"style":"Inherited","text":"A child style with no local overrides."},
+    {"style":"Inset","text":"One engraved and single-struck text run."},
+    {"text":"A plain paragraph."}
+  ]
+}

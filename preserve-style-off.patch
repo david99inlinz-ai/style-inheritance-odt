@@ -1,0 +1,33 @@
+--- a/crates/odf/src/text/writer/props.rs
++++ b/crates/odf/src/text/writer/props.rs
+@@ -20,6 +20,8 @@
+     }
+     if on(x.hidden) {
+         p.push_str(" text:display=\"none\"");
++    } else if x.hidden == Some(false) {
++        p.push_str(" text:display=\"true\"");
+     }
+     if let Some(k) = x.kern.filter(|k| k.is_finite()) {
+         p.push_str(&format!(" style:letter-kerning=\"{}\"", k > 0.0));
+@@ -47,15 +49,21 @@
+     }
+     if on(x.outline) {
+         p.push_str(" style:text-outline=\"true\"");
++    } else if x.outline == Some(false) {
++        p.push_str(" style:text-outline=\"false\"");
+     }
+     if on(x.shadow) {
+         p.push_str(" fo:text-shadow=\"1pt 1pt\"");
++    } else if x.shadow == Some(false) {
++        p.push_str(" fo:text-shadow=\"none\"");
+     }
+     if on(x.emboss) {
+         p.push_str(" style:font-relief=\"embossed\"");
+     } else if on(x.engrave) {
+         p.push_str(" style:font-relief=\"engraved\"");
++    } else if x.emboss == Some(false) || x.engrave == Some(false) {
++        p.push_str(" style:font-relief=\"none\"");
+     }
+     p.push_str(&script_attrs(x));
+     if let Some(l) = x.lang.as_deref() {
+         p.push_str(&lang_attrs(l, ""));
